@@ -18,7 +18,3 @@ ansible-playbook -i hosts.yml main.yml \
   -e autostart_dir=$HOME/.config/autostart \
   -e nextcloud_client_version=4.0.2
 ```
-
-### Todo
-Improve variables
-Pass variables in docker compose
