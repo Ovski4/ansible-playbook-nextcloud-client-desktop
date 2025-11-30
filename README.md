@@ -4,10 +4,19 @@ Ansible playbook to install Nextcloud Desktop Client (AppImage)
 Setup
 ------
 
-### Run the play
+Install Ansible
+
+```
+python3 -m pip install --user ansible
+```
+
+### Run he playbook
 
 ```bash
-docker compose run --remove-orphans play
+ansible-playbook -i hosts.yml main.yml \
+  -e install_dir=$HOME/Software \
+  -e autostart_dir=$HOME/.config/autostart \
+  -e nextcloud_client_version=4.0.2
 ```
 
 ### Todo
