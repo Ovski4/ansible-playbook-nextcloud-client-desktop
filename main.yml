@@ -1,0 +1,48 @@
+- name: Install Nextcloud Desktop Client (AppImage)
+  hosts: localhost
+  connection: local
+  become: yes
+
+  vars:
+    nextcloud_client_version: 4.0.2
+    install_dir: "/opt/Software/"
+    autostart_dir: "/opt/autostart/"
+    user_install_dir: "/home/ovski/Software"
+    user_id: 1000
+    group_id: 1000
+
+  tasks:
+    - name: Ensure required directories exist
+      vars:
+        required_dirs:
+          - "{{ autostart_dir }}"
+          - "{{ install_dir }}"
+      block:
+        - name: Check if directory exists
+          stat:
+            path: "{{ item }}"
+          register: dir_check
+          loop: "{{ required_dirs }}"
+
+        - name: Fail if any required directory is missing
+          fail:
+            msg: "Required directory {{ item.item }} does not exist!"
+          when: not item.stat.exists
+          loop: "{{ dir_check.results }}"
+
+    - name: Download Nextcloud Desktop Client AppImage
+      get_url:
+        url: "https://github.com/nextcloud-releases/desktop/releases/download/v{{ nextcloud_client_version }}/Nextcloud-{{ nextcloud_client_version }}-x86_64.AppImage"
+        dest: "{{ install_dir }}/Nextcloud-{{ nextcloud_client_version }}-x86_64.AppImage"
+        group: "{{ group_id }}"
+        owner: "{{ user_id }}"
+        mode: "0755"
+
+    # Icon might be missing on new installations
+    - name: Set autostart desktop entry for user
+      template:
+        src: "templates/nextcloud.desktop.j2"
+        dest: "{{ autostart_dir }}/Nextcloud.desktop"
+        group: "{{ group_id }}"
+        owner: "{{ user_id }}"
+        mode: "0644"
