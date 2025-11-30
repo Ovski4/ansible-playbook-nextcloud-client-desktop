@@ -29,6 +29,7 @@
             msg: "Required directory {{ item.item }} does not exist!"
           when: not item.stat.exists
           loop: "{{ dir_check.results }}"
+          no_log: true
 
     - name: Download Nextcloud Desktop Client AppImage
       get_url:
