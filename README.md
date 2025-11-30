@@ -1,8 +1,10 @@
 Ansible playbook to install Nextcloud Desktop Client (AppImage)
 ===============================================================
 
-Setup
-------
+A simple ansible playbook to install or update the Nextcloud Desktop Client, using the AppImage.
+
+Requirements
+------------
 
 Install Ansible
 
@@ -10,7 +12,8 @@ Install Ansible
 python3 -m pip install --user ansible
 ```
 
-### Run he playbook
+Run the playbook
+----------------
 
 ```bash
 ansible-playbook -i hosts.yml main.yml \
