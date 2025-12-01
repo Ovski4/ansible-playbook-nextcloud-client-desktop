@@ -43,3 +43,23 @@
         src: "templates/nextcloud.desktop.j2"
         dest: "{{ autostart_dir }}/Nextcloud.desktop"
         mode: "0644"
+      register: autostart
+
+    - name: Start installed Nextcloud Desktop Client if necessary
+      block:
+        - name: Extract Exec command from desktop file
+          shell: |
+            grep '^Exec=' "{{ autostart_dir }}/Nextcloud.desktop" | sed 's/^Exec=//' | xargs
+          register: desktop_exec
+          changed_when: false
+
+        - name: Stop running Nextcloud if already running
+          shell: pkill -f "Nextcloud-.*AppImage"
+          register: pkill_res
+          failed_when: false
+          changed_when: pkill_res.rc == 0
+
+        - name: Start Nextcloud
+          shell: |
+            nohup {{ desktop_exec.stdout }} >/dev/null 2>&1 &
+      when: autostart.changed
