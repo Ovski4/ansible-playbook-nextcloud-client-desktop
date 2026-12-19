@@ -9,7 +9,8 @@ Requirements
 Install Ansible
 
 ```
-python3 -m pip install --user ansible
+sudo apt install pipx
+pipx install ansible-core
 ```
 
 Run the playbook
